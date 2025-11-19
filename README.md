@@ -71,3 +71,21 @@ http {
 
 sudo nginx -s reload
 
+## ASG:
+There are two ways you can use ASGs
+- Create a EC2 instance.
+- install Node.js on it https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-20-04
+- Clone the repo - https://github.com/100xdevs-cohort-2/week-22
+- Create an AMI with your machine
+- Create security group
+- Launch template
+Ref for User data - https://stackoverflow.com/questions/15904095/how-to-check-whether-my-user-data-passing-to-ec2-instance-is-working
+#!/bin/bash 
+export PATH=$PATH:/home/ubuntu/.nvm/versions/node/v22.0.0/bin/
+echo "hi there before"
+echo "hi there after"
+npm install -g pm2
+cd /home/ubuntu/week-22
+pm2 start index.js
+pm2 save
+pm2 startup
